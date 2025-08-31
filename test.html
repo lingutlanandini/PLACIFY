@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Placement Companion — Lingutla Nandini</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6fbff;
+      --card:#ffffff;
+      --accent1:#4facfe;
+      --accent2:#7c3aed;
+      --muted:#64748b;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Poppins',sans-serif;
+      margin:0;
+      background:linear-gradient(-45deg, #4facfe, #7c3aed, #ff6ec4, #7873f5);
+      background-size:400% 400%;
+      animation: gradient 12s ease infinite;
+      color:#0f172a;
+      line-height:1.6;
+    }
+    @keyframes gradient {
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+
+    /* NAV */
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;background:rgba(255,255,255,0.2);backdrop-filter:blur(12px);position:sticky;top:0;z-index:10}
+    .brand{font-weight:700;color:#fff;font-size:1.2rem;line-height:1.3}
+    .nav-links{display:flex;align-items:center;gap:18px}
+    .nav-links a{color:#fff;text-decoration:none;font-weight:500;font-size:0.95rem}
+    .btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#fff;padding:10px 18px;border-radius:999px;border:none;cursor:pointer;transition:.3s;font-size:0.95rem}
+    .btn-primary:hover{transform:scale(1.05)}
+    .btn-glow{animation:pulse 2s infinite}
+    @keyframes pulse {
+      0%{box-shadow:0 0 0 0 rgba(124,58,237,.5)}
+      70%{box-shadow:0 0 0 20px rgba(124,58,237,0)}
+      100%{box-shadow:0 0 0 0 rgba(124,58,237,0)}
+    }
+
+    /* HERO */
+    .hero{padding:80px 20px;text-align:center;color:#fff}
+    .hero h1{font-size:clamp(2rem,6vw,3rem);margin:0 0 14px;text-shadow:0 4px 20px rgba(0,0,0,.2)}
+    .hero p{max-width:720px;margin:0 auto 20px;color:#f1f5f9;font-size:1rem;padding:0 10px}
+    .badge{display:inline-block;background:rgba(255,255,255,0.15);padding:8px 14px;border-radius:999px;font-weight:700;margin-bottom:16px;backdrop-filter:blur(8px)}
+    .hero-cta{margin-top:22px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+
+    /* SECTION */
+    .section{max-width:1100px;margin:64px auto;padding:0 20px}
+    .section h2{font-size:1.8rem;color:#fff;text-align:center;margin-bottom:6px}
+    .section p.lead{text-align:center;color:#f1f5f9;margin-bottom:24px;font-size:1rem;padding:0 10px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+    .card{background:rgba(255,255,255,0.15);padding:22px;border-radius:16px;backdrop-filter:blur(18px);box-shadow:0 8px 30px rgba(0,0,0,0.1);transition:transform .3s;cursor:pointer;color:#fff;text-align:center}
+    .card:hover{transform:translateY(-6px) rotateX(4deg) rotateY(-4deg)}
+    .card h3{margin:6px 0 10px;font-size:1.1rem}
+    .card p{color:#e2e8f0;font-size:0.9rem}
+
+    /* PRICING */
+    .pricing{max-width:420px;margin:0 auto;padding:28px;border-radius:16px;background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#fff;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,0.2)}
+    .pricing h3{margin:0}
+    .pricing .price{font-size:2rem;font-weight:800;margin:12px 0}
+    .pricing small{display:block;color:#e2e8f0;margin-bottom:16px}
+
+    /* FOOTER */
+    footer{padding:20px 10px;text-align:center;color:#e2e8f0;margin-top:20px;font-size:0.9rem}
+
+    /* FLOATING BUTTONS */
+    .float{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:12px;z-index:999}
+    .float a{width:50px;height:50px;border-radius:999px;display:grid;place-items:center;color:#fff;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,0.25);font-size:20px}
+    .float .wa{background:#25d366}
+    .float .call{background:#0ea5a3}
+
+    /* RESPONSIVENESS */
+    @media(max-width:768px){
+      .nav{flex-wrap:wrap}
+      .nav-links{display:none;flex-direction:column;background:rgba(0,0,0,0.7);position:absolute;top:60px;right:20px;padding:15px;border-radius:12px}
+      .nav-links.active{display:flex}
+      .menu-toggle{display:block;color:#fff;font-size:1.5rem;cursor:pointer}
+      .hero{padding:60px 16px}
+      .section{margin:40px auto}
+    }
+    @media(min-width:769px){
+      .menu-toggle{display:none}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand">Placify<br>Your Companion</div>
+    <div class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')">☰</div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#why99">Why ₹99</a>
+      <a href="#pricing">Pricing</a>
+      <button class="btn-primary btn-glow" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Join ₹99</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="badge"> One-Time ₹99</div>
+    <h1>Your Personal Placement Companion</h1>
+    <p>Mock interviews, resume reviews, GD hub, off-campus mastery, interview prep & motivation — built for ambitious 4th years.</p>
+    <div class="hero-cta">
+      <button class="btn-primary btn-glow" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Start Journey</button>
+      <button class="btn-primary" style="background:#fff;color:#7c3aed" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">See Features</button>
+    </div>
+  </header>
+
+  <!-- FEATURES -->
+  <section id="features" class="section">
+    <h2>Features That Guide You</h2>
+    <p class="lead">Designed for 4th-year students chasing big dreams</p>
+    <div class="grid">
+      <div class="card">
+        <img src="https://img.icons8.com/ios-filled/60/ffffff/conference-call.png" alt="Mock Interviews Icon" />
+        <h3>Mock Interviews</h3>
+        <p>Personalised feedback with improvement plans.</p>
+      </div>
+      <div class="card">
+        <img src="https://img.icons8.com/ios-filled/60/ffffff/communication.png" alt="Group Discussion Icon" />
+        <h3>Group Discussion Hub</h3>
+        <p>Weekly GD practice + strategies.</p>
+      </div>
+      <div class="card">
+        <img src="https://img.icons8.com/ios-filled/60/ffffff/resume.png" alt="Resume Icon" />
+        <h3>Resume & LinkedIn</h3>
+        <p>ATS-friendly CVs & recruiter-ready LinkedIn.</p>
+      </div>
+      <div class="card">
+        <img src="https://img.icons8.com/ios-filled/60/ffffff/send-letter.png" alt="Off Campus Icon" />
+        <h3>Off-Campus Mastery</h3>
+        <p>Referrals, outreach templates, playbooks.</p>
+      </div>
+      <div class="card">
+        <img src="https://img.icons8.com/ios-filled/60/ffffff/microphone.png" alt="Interview Mastery Icon" />
+        <h3>Interview Mastery</h3>
+        <p>Self-intro, HR Q&A, STAR method.</p>
+      </div>
+      <div class="card">
+        <img src="https://img.icons8.com/ios-filled/60/ffffff/briefcase.png" alt="Company Kits Icon" />
+        <h3>Company Kits</h3>
+        <p>Company wise preparation kits.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY 99 -->
+  <section id="why99" class="section">
+    <h2>Why Only ₹99?</h2>
+    <p>During our final year, we struggled without proper guidance. We did not know where to apply, how to prepare, or how to approach placements. This lack of direction led to wasted opportunities and valuable time.</p>
+    <p>Placify was created to ensure that students do not face the same challenges. It provides affordable mentorship, motivation, and a structured pathway at the right time, when guidance matters the most.</p>
+    <p>The one-time fee of ₹99 is intentionally minimal to make mentorship accessible to every student while ensuring seriousness and commitment to the process.</p>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="section">
+    <h2>Simple Pricing</h2>
+    <p class="lead">One-time fee. Lifetime strategies.</p>
+    <div class="pricing">
+      <h3>All Access</h3>
+      <div class="price">₹99</div>
+      <small>Unlimited placement prep & mentorship</small>
+      <a href="https://forms.gle/sHVPvVYBTVrx2dEH7"><button class="btn-primary btn-glow"> Join Now</button></a> 
+    </div>
+  </section>
+<style>footer {
+  padding:20px;
+  text-align:center;
+  color:#e2e8f0;
+  margin-top:40px;
+  font-size:0.9rem;
+}
+
+.footer-row {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap; /* keeps it responsive */
+  gap:18px;
+  margin-bottom:10px;
+}
+
+.footer-row a {
+  color:#fff;
+  text-decoration:underline;
+  font-weight:500;
+}
+</style>
+<footer>
+  <div class="footer-row">
+    <div>Founder/ Mentor: <a href="Nandini_Resume.pdf" target="_blank" style="color:#fff; text-decoration:underline;">
+          Nandini Lingutla</a></div>
+    <a href="https://wa.me/918919676097" target="_blank">WhatsApp</a>
+    <a href="mailto:nandinilingutla123@gmail.com">Email</a>
+    <a href="https://linkedin.com/in/nandini-lingutla-52a19528b" target="_blank">LinkedIn</a>
+  </div>
+  <p>© 2025 Placify — Your Placement Companion</p>
+</footer>
+
+
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+body { padding-top:70px; font-family:'Segoe UI', sans-serif; transition: background .3s, color .3s; }
+.logo-img { height:40px; }
+
+[data-theme="whiteblue"] {
+  --bg: #ffffff; --fg: #002e5b; --primary: #007bff;
+}
+[data-theme="whiteblack"] {
+  --bg: #ffffff; --fg: #000000; --primary: #ffa500;
+}
+[data-theme="whiteblue"] .hero-section { background: url('banner.jpg') center/cover no-repeat; }
+[data-theme="whiteblack"] .hero-section { background: url('banner.jpg') center/cover no-repeat; }
+
+[data-theme] body {
+  background: var(--bg); color: var(--fg);
+}
+.navbar, .live-drives, #talk { background: var(--bg)!important; }
+.btn-primary, .countdown { background: var(--primary)!important; border-color: var(--primary)!important; }
+.nav-link, .navbar-brand, footer { color: var(--fg)!important; }
+
+.hero-section { min-height: 60vh; display:flex; align-items:center; justify-content:center; text-align:center; }
+.countdown { font-weight:bold; color: var(--primary); }
+
+.list-group-item { background:transparent; border:none; }
+.card { background: var(--bg); color: var(--fg); }
